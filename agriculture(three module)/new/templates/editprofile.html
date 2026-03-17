@@ -1,0 +1,82 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+            <ul class="breadcrumbs-custom-path">
+                <h3>Profile</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Profile</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+<!-- form -->
+<section class="w3l-form1">
+	<div class="form">
+			<div class="wrapper">
+				<div class="form-content">
+					<div class="form-left">
+
+						<div class="middle">
+							<h4>Profile</h4>
+						</div>
+						<form action="/update" method="post" class="signin-form" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <div class="form-input">
+                                <label>Date of Birth</label>
+                                <input type="date" name="dob"  value="{{data.dob | date:'Y-m-d'}}" placeholder="Your Date of Birth" required />
+                            </div>
+
+                            <div class="form-input">
+                                <label>Address</label>
+                                <textarea name="address"  cols="30" rows="5" placeholder="Your Address">{{data.address}}</textarea>
+                            </div>
+
+                            <div class="form-input">
+                                <label>Profile Picture</label>
+                                <img src="/media/{{data.profile}}" width="100px">
+                                <input type="file" name="images"  accept="image/*">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Area</label>
+                                <select name="area" class="form-control">
+                                    {% for i in areadetails %}
+                                    <option value="{{i.id}}">{{i.name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>City</label>
+                                <select name="city" class="form-control">
+                                    {% for i in citydetails %}
+                                    <option value="{{i.id}}">{{i.name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>State</label>
+                                <select name="state" class="form-control">
+                                    {% for i in statedetails %}
+                                    <option value="{{i.id}}">{{i.name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <button class="btn">Submit</button>
+                        </form>
+					</div>
+				</div>
+			</div>
+	</div>
+</section>
+<!-- //form -->
+{%endblock%}

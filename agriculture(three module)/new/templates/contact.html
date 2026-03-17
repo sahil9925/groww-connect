@@ -1,0 +1,73 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+            
+            <ul class="breadcrumbs-custom-path">
+                <h3>Contact</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Contact</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+<!-- contacts -->
+<section class="w3l-contacts-9-main">
+    <div class="contacts-9">
+        <div class="wrapper">
+                <div class="top-map">
+                <div class="cont-details">
+                        <h5>Address</h5>
+                    
+                        <address>
+                            <p>Aayush 99</p>
+                            <p>Nikol, Ahmedabad</p>
+                            <p>Gujarat</p>
+                        </address>
+                        <p>Email: <a href="#">Growconnect@gmail.com</a></p>
+                        <p>Tel: <a href="#">+91 8849224711</a></p>
+                    </div>
+          
+                    <div class="map-content-9">
+                        <h5>Send Your Request and we will get in touch with you as soon as possible</h5>
+                    <form action="/contact" method="post">
+                        {%csrf_token%}
+                        <div>
+                            <input type="text" name="w3lName" id="w3lName"  placeholder="Name" required=""><br><br>
+                            <input type="email" name="w3lSender" id="w3lSender" placeholder="Email" required=""><br><br>
+                            <input type="tel" name="cphone" placeholder="Phone" required=""><br>
+                        </div>
+                        <br>
+                            <textarea name="w3lMessage" id="w3lMessage" placeholder="Message" required=""></textarea>
+                            <button type="submit">Send</button>
+                    </form>
+                    </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="w3l-contacts-4">
+    <div id="contacts4-block">
+        <div class="contact">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.5207789558453!2d72.65758347963745!3d23.041361425427525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e86e4ffe06db7%3A0xe0b97fd86934daa8!2sKhodiyar%20Mandir%20Nikol!5e0!3m2!1sen!2sin!4v1710413300153!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+<!-- //contacts -->
+<!-- contacts4 block -->
+<!--<section class="w3l-contacts-4">-->
+<!--    <div id="contacts4-block">-->
+<!--        <div class="contact">-->
+<!--            <iframe-->
+<!--                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387190.2895687731!2d-74.26055986835598!3d40.697668402590374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew+York%2C+NY%2C+USA!5e0!3m2!1sen!2sin!4v1562582305883!5m2!1sen!2sin"-->
+<!--                frameborder="0" style="border:0" allowfullscreen></iframe>-->
+<!--            -->
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
+<!-- contacts4 block -->
+{%endblock%}

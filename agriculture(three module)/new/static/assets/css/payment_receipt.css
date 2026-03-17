@@ -1,0 +1,32 @@
+/* Set margin and padding for the form section */
+.w3l-form1 {
+    margin-top: 50px; /* Adjust as needed */
+    margin-bottom: 50px; /* Adjust as needed */
+    padding: 20px; /* Adjust as needed */
+    text-align: center; /* Center the form content */
+}
+
+/* Set margin and padding for the form content */
+.form-content {
+    margin: 0 auto; /* Center the content */
+    max-width: 800px; /* Adjust as needed */
+}
+
+/* Set margin and padding for the table */
+.table-responsive {
+    margin-top: 20px; /* Adjust as needed */
+    padding: 20px; /* Adjust as needed */
+    overflow-x: auto; /* Enable horizontal scrolling if needed */
+}
+
+/* Set margin and padding for table cells */
+.table th,
+.table td {
+    padding: 10px; /* Adjust as needed */
+}
+
+/* Optional: Add some spacing between table cells */
+.table th,
+.table td {
+    border-spacing: 10px; /* Adjust as needed */
+}

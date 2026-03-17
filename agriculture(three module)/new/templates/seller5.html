@@ -1,0 +1,48 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+
+            <ul class="breadcrumbs-custom-path">
+                <h3>Product</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Product</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+<!-- products -->
+<section class="w3l-products-1">
+
+	<div class="products1">
+		<div class="wrapper">
+			<div class="products1-content">
+				{% for i in productdetails %}
+				<div class="column">
+						<img src="media/{{i.image1}}" width="300px" height="300px" class="img-responsive" alt="" />
+					</a>
+					<h4><a href="/ecommerce-single">{{i.name}}</a></h4>
+					<p>₹{{i.price}}</p>
+					<h3>{{i.Cate}}</h3>
+					<ul class="star">
+							<li><a href="#"><span class="fa fa-star"></span></a></li>
+							<li><a href="#"><span class="fa fa-star"></span></a></li>
+							<li><a href="#"><span class="fa fa-star"></span></a></li>
+							<li><a href="#"><span class="fa fa-star"></span></a></li>
+							<li><a href="#"><span class="fa fa-star"></span></a></li>
+						</ul>
+				</div>
+				{%endfor%}
+			</div>
+		</div>
+	</div>
+
+</section>
+<!-- //products1 -->
+
+{%endblock%}

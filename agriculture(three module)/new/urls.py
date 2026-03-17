@@ -1,0 +1,43 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('signup', views.signup, name='signup'),
+    path('login', views.login, name='login'),
+    path('logout', views.logout, name='logout'),
+    path('profile', views.profile, name='profile'),
+    path('showprofile', views.showprofile, name='showprofile'),
+    path('editprofile', views.editprofile, name='editprofile'),
+    path('removefromcart/<int:id>', views.removefromcart, name='removefromcart'),
+    path('update', views.update, name='update'),
+    path('add_to_cart', views.add_to_cart, name='add_to_cart'),
+    path('about', views.about, name='about'),
+    path('contact', views.contact, name='contact'),
+    path('ecommerces', views.ecommerce, name='ecommerce'),
+    path('ecommercescat/<int:catid>/', views.ecommercescat, name='ecommerce_by_category'),  # URL for category-based filtering
+    path('ecommerce-cart', views.ecommerce_cart, name='ecommerce-cart'),
+    path('placeorder', views.placeorder, name='placeorder'),
+    path('payment', views.payment,  name='payment'),
+    path('vieworder/<int:id>', views.vieworder, name='vieworder'),
+    path('ecommerce-single/<int:product_id>/', views.productdetails, name='ecommerce-single'),
+    path('gallery', views.gallery, name='gallery'),
+    path('service', views.service, name='service'),
+    path('productfeedback/<int:order_id>', views.productfeedback, name='productfeedback'),
+    path('complaint_submit', views.complaint_submit, name='complaint_submit'),
+    path('storefeedback', views.storefeedback, name='storefeedback'),
+    path('forgotpassword', views.forgotpassword, name='forgotpassword'),
+    path('product_form', views.product_form, name='product_form'),
+    path('sellerproduct', views.sellerproduct, name='sellerproduct'),
+    path('sellershoworder', views.sellershoworder, name='sellershoworder'),
+    path('sellervieworder/<int:id>', views.sellervieworder, name='sellervoeworder'),
+    path('deleteProduct/<int:eid>', views.deleteProduct, name='deleteservice'),
+    path('updateorder/<int:did>', views.updateorder, name='updateorder'),
+    path('rejectorder/<int:did>', views.rejectorder, name='rejectorder'),
+    path('payment_receipt', views.payment_receipt, name='payment_receipt'),
+    path('findproduct', views.findproduct, name="findproduct"),
+    path('findproductseller', views.findproductseller, name='findproductseller'),
+    path('editproductseller/<int:product_id>/', views.editproductseller, name='editproductseller'),
+    path('updateselller/<int:product_id>/', views.updateselller, name='updateselller'),
+
+]

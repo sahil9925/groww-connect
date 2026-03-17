@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block main %}
+{% load static %}
+
+<style>
+    .table-container {
+        margin: 0 auto;
+        max-width: 800px;
+    }
+
+    .styled-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        font-size: 0.9em;
+        font-family: sans-serif;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .styled-table thead tr {
+        background-color: #009879;
+        color: #ffffff;
+        text-align: left;
+    }
+
+    .styled-table th,
+    .styled-table td {
+        padding: 12px 15px;
+    }
+
+    .styled-table tbody tr {
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .styled-table tbody tr:nth-of-type(even) {
+        background-color: #f3f3f3;
+    }
+
+    .styled-table tbody tr:last-of-type {
+        border-bottom: 2px solid #009879;
+    }
+
+    .styled-table tbody tr.active-row {
+        font-weight: bold;
+        color: #009879;
+    }
+</style>
+    <!-- inner banner -->
+    <section class="w3l-inner-banner-main">
+        <div class="about-inner">
+            <div class="wrapper">
+                <ul class="breadcrumbs-custom-path">
+                    <h3>Orders</h3>
+                    <li><a href="/">Home <span class="fa fa-angle-right"
+                            aria-hidden="true"></span></a></li>
+                    <li class="active">Orders</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- //covers -->
+
+    <!-- user profile data -->
+    <section class="p-5">
+        <div class="container mt-5 main">
+            <div class="middle">
+                <h2 align="center">Orders</h2><br><br>
+                   <div class="table-container">
+                        <h1>My Orders</h1>
+                          <table class="styled-table" id="myTable">
+                             <thead>
+                                 <tr>
+                                    <th>User</th>
+                                    <th>Address</th>
+                                    <th>Order Status</th>
+                                    <th>Payment Status</th>
+                                    <th>Date</th>
+                                    <th>View</th>
+                                    <th>Feedback</th>
+                                </tr>
+                            </thead>
+                            <tbody align="left">
+                            {% for order in orderdetails %}
+                                <tr align="left">
+                                    <td>{{order.user}}</td>
+                                    <td>{{order.Address}}</td>
+                                    <td>{{order.order_status}}</td>
+                                    <td>{{order.Payment_status}}</td>
+                                    <td>{{order.Date_time}}</td>
+                                    <td><a href="/vieworder/{{order.id}}" >View Details</a></td>
+                                    <td><a href="/productfeedback/{{order.id}}">Send Feedback</a></td>
+                                </tr>
+                            {%endfor%}
+                            </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+    </section>
+    <!-- //user profile data -->
+{% endblock %}

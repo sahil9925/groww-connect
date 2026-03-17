@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block main %}
+{% load static %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+<script>
+    function generatePDF() {
+        const element = document.getElementById('myTable');
+        html2pdf(element);
+    }
+</script>
+<style>
+    .table {
+        margin: 0px 0px 0px -200px;
+        width: 1200px;
+        height: 200px;
+    }
+
+    th {
+        padding: 0px;
+        font-size: 20px;
+    }
+
+    td {
+        font-size: 15px;
+        line-height: 55px;
+    }
+
+    h4 {
+        margin-top: 30px;
+    }
+
+    .main {
+        padding: 50px 0px 250px 0px;
+    }
+</style>
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+            <ul class="breadcrumbs-custom-path">
+                <h3>Order Details</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right"
+                            aria-hidden="true"></span></a></li>
+                <li class="active">Order Details</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+<!-- user profile data -->
+<section class="w3l-form1">
+    <div class="form">
+        <div class="wrapper">
+            <div class="form-content">
+                <div class="form-left">
+                    <div class="middle">
+                        <h4>Order Details</h4><br><br>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table  text-center" width="900" align="center" id="myTable">
+                            <thead align="left">
+                                <tr>
+                                    <th>Product Id</th>
+                                    <th>Product Name</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody align="left">
+                                {% for order in orderitems %}
+                                <tr align="left">
+                                    <td>{{ order.id }}</td>
+                                    <td>{{ order.product.name }}</td>
+                                    <td>{{ order.Quantity }}</td>
+                                    <td>{{ order.product.price }}</td>
+                                    <td>{{ order.Price }}</td>
+                                    <td>{{ order.status_product }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <button class="cart-btn" type="button" onclick="generatePDF()"><i class="fa fa-download"></i>Generate Bill        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- //user profile data -->
+
+{% endblock %}

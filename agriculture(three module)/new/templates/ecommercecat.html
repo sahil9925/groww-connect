@@ -1,0 +1,117 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+<style>
+	/* Set margin and padding for the form */
+form {
+    margin-top: 20px; /* Adjust as needed */
+    margin-bottom: 20px; /* Adjust as needed */
+    padding: 0px 200px; /* Adjust as needed */
+    border-radius: 10px; /* Rounded corners */
+}
+
+/* Style the form group */
+.form-group {
+    margin-bottom: 20px; /* Adjust as needed */
+}
+
+/* Style the label */
+.form-group label {
+    font-weight: bold; /* Bold label text */
+}
+
+/* Style the input field */
+.form-control {
+    width: 100%; /* Full width input */
+    padding: 10px; /* Adjust as needed */
+    border-radius: 5px; /* Rounded corners */
+    border: 1px solid #ccc; /* Border color */
+}
+
+/* Style the submit button */
+.btn {
+    padding: 10px 20px; /* Adjust as needed */
+    margin: 10px;
+    border: none; /* Remove border */
+    border-radius: 5px; /* Rounded corners */
+    background-color: #28a745; /* Green background color */
+    color: #fff; /* White text color */
+    cursor: pointer; /* Cursor on hover */
+}
+
+/* Style the submit button on hover */
+.btn:hover {
+    background-color: #218838; /* Darker green background color */
+}
+
+</style>
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+
+            <ul class="breadcrumbs-custom-path">
+                <h3>Ecommerce</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Ecommerce</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+<!-- products -->
+<section class="w3l-products-1">
+	<div class="products1">
+		<form action="/findproduct" method="post">
+			{% csrf_token %}
+			 <div class="form-group">
+				<label for="email">SEARCH:</label>
+				<input type="text" name="itemname" class="form-control" id="email" placeholder="Enter you product name.." required><br/>
+				 <input type="submit" class="btn btn-success mb-3"/>
+			</div>
+		</form>
+
+<!--		<aside class="w3l-sidebar">-->
+<!--            <div class="search-bar">-->
+<!--                <h3>Product Categories</h3>-->
+<!--                <ul class="menu-left">-->
+<!--                    {% for category in product_categories %}-->
+<!--						<li><a href="/ecommercescat/{{category.id}}">{{ category.cateName }}</a></li>-->
+<!--					{% endfor %}-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </aside>-->
+
+		<div class="wrapper">
+            <div class="products1-content">
+                {% for product in productdetails %}
+                    <div class="column">
+                        <a href="#" class="product-link">
+                                <img src="/media/{{ product.image1 }}" width="300px" height="300px" class="img-responsive" alt="" />
+                        </a>
+                        <h4><a href="#">{{ product.name }}</a></h4>
+                        <p>₹{{ product.price }}</p>
+                        <h3>{{ product.Cate }}</h3>
+                        <ul class="star">
+                            <li><a href="#"><span class="fa fa-star"></span></a></li>
+                            <li><a href="#"><span class="fa fa-star"></span></a></li>
+                            <li><a href="#"><span class="fa fa-star"></span></a></li>
+                            <li><a href="#"><span class="fa fa-star"></span></a></li>
+                            <li><a href="#"><span class="fa fa-star"></span></a></li>
+                        </ul>
+                        {% if request.session.log_id %}
+                            <a href="/ecommerce-single/{{ product.id }}" class="btn ecom_bt">View Details</a>
+                        {% else %}
+                            <a href="/login" class="btn ecom_bt">View Details</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+	</div>
+
+</section>
+<!-- //products1 -->
+
+{%endblock%}

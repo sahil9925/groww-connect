@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block main %}
+{% load static %}
+
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+            <ul class="breadcrumbs-custom-path">
+                <h3>Edit Product</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Edit Product</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+<!-- form -->
+<section class="w3l-form1">
+    <div class="form">
+        <div class="wrapper">
+            <div class="form-content">
+                <div class="form-left">
+                    <div class="middle">
+                        <h4>Edit Product</h4>
+                    </div>
+                    <form action="{% url 'updateselller' product.id %}" method="post" class="signin-form" enctype="multipart/form-data">                        {% csrf_token %}
+
+                        <div class="form-input">
+                            <label for="category">Category:</label>
+                            <select name="category" id="category">
+                                {% for category in categories %}
+                                <option value="{{ category.id }}" {% if product.Cate.id == category.id %} selected {% endif %}>{{ category.cateName }}</option>
+                                {% endfor %}
+                            </select><br>
+                        </div>
+
+                        <div class="form-input">
+                            <label for="name">Name:</label>
+                            <input type="text" name="name" id="name" value="{{ product.name }}" required><br>
+                        </div>
+
+                        <div class="form-input">
+                            <label for="desc">Description:</label>
+                            <textarea name="desc" id="desc" rows="4" required>{{ product.desc }}</textarea><br>
+                        </div>
+
+                        <div class="form-input">
+                            <label for="price">Price:</label>
+                            <input type="number" name="price" id="price" value="{{ product.price }}"><br>
+                        </div>
+
+                        <div class="form-input">
+                            <label>Profile Picture</label>
+                            <img src="/media/{{ product.image1 }}" width="100px">
+                            <input type="file" name="images"  accept="image/*">
+                        </div>
+
+                        <button class="btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- //form -->
+{% endblock %}

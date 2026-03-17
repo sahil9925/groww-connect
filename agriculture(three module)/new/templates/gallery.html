@@ -1,0 +1,56 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+            
+            <ul class="breadcrumbs-custom-path">
+                <h3>Gallery</h3>
+                <li><a href=" {% static 'index.html' %} ">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Gallery</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+ <!-- w3l-gallery-7 -->
+ <section class="w3l-gallery-7">
+	<div class="w3l-gallery-7_sur">
+		<div class="wrapper">
+			<div id="container">
+				<div class="galleryContainer"> 
+				  <div class="gallery">
+					<input type="radio" name="controls" id="c1" checked><img class="galleryImage" id="i1" src=" {% static 'assets/images/g2.jpg' %} " class="img" alt="">
+					<input type="radio" name="controls" id="c2"><img class="galleryImage" id="i2" src=" {% static 'assets/images/g8.jpg' %} " class="img" alt="">
+					<input type="radio" name="controls" id="c3"><img class="galleryImage" id="i3" src=" {% static 'assets/images/g3.jpg' %} " class="img" alt="">
+					<input type="radio" name="controls" id="c4"><img class="galleryImage" id="i4" src=" {% static 'assets/images/g4.jpg' %} " class="img" alt="">
+					<input type="radio" name="controls" id="c5"><img class="galleryImage" id="i5" src=" {% static 'assets/images/g5.jpg' %} " class="img" alt="">
+					<input type="radio" name="controls" id="c6"><img class="galleryImage" id="i6" src=" {% static 'assets/images/g6.jpg' %} " class="img" alt="">
+					<input type="radio" name="controls" id="c7"><img class="galleryImage" id="i7" src=" {% static 'assets/images/g7.jpg' %} " class="img" alt="">
+					<input type="radio" name="controls" id="c8"><img class="galleryImage" id="i8" src=" {% static 'assets/images/g1.jpg' %} " class="img" alt="">
+					<input type="radio" name="controls" id="c9"><img class="galleryImage" id="i9" src=" {% static 'assets/images/b3.jpg' %} " class="img" alt="">
+				</div>
+				  <div class="thumbnails">
+					<label class="thumbnailImage" for="c1"><img src=" {% static 'assets/images/g2.jpg' %} " class="img" alt=""></label>
+					<label class="thumbnailImage" for="c2"><img src=" {% static 'assets/images/g8.jpg' %} " class="img" alt=""></label>
+					<label class="thumbnailImage" for="c3"><img src=" {% static 'assets/images/g3.jpg' %} " class="img" alt=""></label>
+					<label class="thumbnailImage" for="c4"><img src=" {% static 'assets/images/g4.jpg' %} " class="img" alt=""></label>
+					<label class="thumbnailImage" for="c5"><img src=" {% static 'assets/images/g5.jpg' %} " class="img" alt=""></label>
+					<label class="thumbnailImage" for="c6"><img src=" {% static 'assets/images/g6.jpg' %} " class="img" alt=""></label>
+					<label class="thumbnailImage" for="c7"><img src=" {% static 'assets/images/g7.jpg' %} " class="img" alt=""></label>
+					<label class="thumbnailImage" for="c8"><img src=" {% static 'assets/images/g1.jpg' %} " class="img" alt=""></label>
+					<label class="thumbnailImage" for="c9"><img src=" {% static 'assets/images/b3.jpg' %} " class="img" alt=""></label>
+					
+				  </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- //w3l-gallery-7 -->
+
+{%endblock%}

@@ -1,0 +1,96 @@
+  {% extends 'base.html' %}
+  {% block main %}
+  {% load static %}
+
+  <!-- inner banner -->
+  <section class="w3l-inner-banner-main">
+    <div class="about-inner">
+      <div class="wrapper">
+
+        <ul class="breadcrumbs-custom-path">
+          <h3>Sign up</h3>
+          <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+          <li class="active">Sign up</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- //covers -->
+
+  <!-- form -->
+  <section class="w3l-form1">
+    <div class="form">
+      <div class="wrapper">
+        <div class="form-content">
+          <div class="form-left">
+
+            <div class="middle">
+              <h4>Sign Up</h4>
+
+            </div>
+            <form action="/signup" id="register" method="post" class="signin-form" name="signUpForm">
+              {% csrf_token %}
+              <div class="form-input">
+                <label>Name</label>
+                <input type="text" name="name1" placeholder="" required />
+              </div>
+              <div class="form-input">
+                <label>Email</label>
+                <input type="email" name="email1" placeholder="" required />
+              </div>
+
+              <div class="form-input">
+                <label>Phone</label>
+                <input type="tel" oninput="limitInputLength(this,10)" name="phone1" placeholder="" required />
+              </div>
+
+              <div class="form-input">
+                <label>Password</label>
+                <input type="password" name="password1" placeholder="" required />
+              </div>
+
+              <div class="form-group">
+                <p>User Type:</p>
+                <select id="usertype" name="usertype" required>
+                  <option value="">Select</option>
+                  <option value="Seller">Seller</option>
+                  <option value="User">User</option>
+                </select>
+                <br>
+              </div>
+
+
+              <span class="passwordError"></span>
+
+              <label class="container">I agree to Terms & Conditions
+                <input type="checkbox" required>
+                <span class="checkmark"></span>
+              </label>
+              <button class="btn">Signup</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function limitInputLength(inputElement, maxLength) {
+      var inputValue = inputElement.value.toString();
+
+      // Remove any non-numeric characters
+      inputValue = inputValue.replace(/[^0-9]/g, '');
+
+      // Truncate to the specified length
+      inputValue = inputValue.slice(0, maxLength);
+
+      // Update the input value
+      inputElement.value = inputValue;
+
+      // You can also perform additional actions or validation if needed
+    }
+  </script>
+
+  <!-- //form -->
+  {% endblock %}

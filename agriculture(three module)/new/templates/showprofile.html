@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block main %}
+{% load static %}
+<style>
+    .table {
+    margin-left: -150px;
+}
+</style>
+
+    <!-- inner banner -->
+    <section class="w3l-inner-banner-main">
+        <div class="about-inner">
+            <div class="wrapper">
+                <ul class="breadcrumbs-custom-path">
+                    <h3>User Profile</h3>
+                    <li><a href="/">Home <span class="fa fa-angle-right"
+                            aria-hidden="true"></span></a></li>
+                    <li class="active">User Profile</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- //covers -->
+
+    <!-- user profile data -->
+    <section class="w3l-form1">
+        <div class="form">
+            <div class="wrapper">
+                <div class="form-content">
+                    <div class="form-left">
+                        <div class="middle">
+                            <h4>User Profile</h4><br><br>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table  text-center" width="900">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Date of Birth</th>
+                                        <th>Address</th>
+                                        <th>Profile Picture</th>
+                                        <th>Area</th>
+                                        <th>City</th>
+                                        <th>State</th>
+                                        <th>Edit Profile</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{profiledata.user}}</td>
+                                        <td>{{profiledata.dob}}</td>
+                                        <td>{{profiledata.address}}</td>
+                                        <td><img src="{{ profiledata.profile.url }}" alt="Profile Picture"
+                                                style="max-width: 100px; max-height: 100px;"></td>
+                                        <td>{{profiledata.area}}</td>
+                                        <td>{{profiledata.city}}</td>
+                                        <td>{{profiledata.state}}</td>
+                                        <td><a href="/editprofile" class="btn bg-success text-white">Edit</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- //user profile data -->
+{% endblock %}

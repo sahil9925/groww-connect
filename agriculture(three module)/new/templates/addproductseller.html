@@ -1,0 +1,87 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+            <ul class="breadcrumbs-custom-path">
+                <h3>Product</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Product</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+<!-- form -->
+<section class="w3l-form1">
+	<div class="form">
+			<div class="wrapper">
+				<div class="form-content">
+					<div class="form-left">
+
+						<div class="middle">
+							<h4>Add Product</h4>
+
+						</div>
+						<form method="post" enctype="multipart/form-data" action="/product_form">
+                            {% csrf_token %}
+
+<!--                            <div class="form-group">-->
+<!--                                <label>Order</label>-->
+<!--                                <select name="orders" class="form-control">-->
+<!--                                    {% for i in orderdetails %}-->
+<!--                                    <option value="{{i.id}}">Order ID: {{ i.id }} - User: {{ i.user.name }} - Status: {{ i.order_status }} - Total: {{i.totalAmount}}</option>-->
+<!--                                    {% endfor %}-->
+<!--                                </select>-->
+<!--                            </div>-->
+<!--                            <div class="form-input">-->
+<!--                                <label for="seller">Seller:</label>-->
+<!--                                <select name="seller" id="seller">-->
+<!--                                    {% for seller in sellers %}-->
+<!--                                        <option value="{{ seller.id }}">{{ seller.name }}</option>-->
+<!--                                    {% endfor %}-->
+<!--                                </select><br>-->
+<!--                            </div>-->
+
+                            <div class="form-input">
+                                <label for="category">Category:</label>
+                                <select name="category" id="category">
+                                    {% for category in categories %}
+                                        <option value="{{ category.id }}">{{ category.cateName }}</option>
+                                    {% endfor %}
+                                </select><br>
+                            </div>
+
+                            <div class="form-input">
+                                <label for="name">Name:</label>
+                                <input type="text" name="name" id="name" required><br>
+                            </div>
+
+                            <div class="form-input">
+                                <label for="desc">Description:</label>
+                                <textarea name="desc" id="desc" rows="4" required></textarea><br>
+                            </div>
+
+                            <div class="form-input">
+                                <label for="price">Price:</label>
+                                <input type="number" name="price" id="price" required><br>
+                            </div>
+
+                           <div class="form-input">
+                               <label>Service Image:</label>
+                               <input type="file" name="image" class="form-control-file" accept="image/*" required>
+                           </div>
+
+                            <button type="submit" class="btn btn-secondary">Submit</button>
+                        </form>
+					</div>
+				</div>
+			</div>
+	</div>
+</section>
+<!-- //form -->
+{%endblock%}

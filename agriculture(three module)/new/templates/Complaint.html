@@ -1,0 +1,59 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+            <ul class="breadcrumbs-custom-path">
+                <h3>Complain</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Complain</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+<!-- form -->
+<section class="w3l-form1">
+	<div class="form">
+			<div class="wrapper">
+				<div class="form-content">
+					<div class="form-left">
+
+						<div class="middle">
+							<h4>Complain</h4>
+
+						</div>
+						<form method="post" action="/complaint_submit">
+                            {% csrf_token %}
+
+                            <div class="form-group">
+                                <label>Order</label>
+                                <select name="orders" class="form-control">
+                                    {% for i in orderdetails %}
+                                    <option value="{{i.id}}">Order ID: {{ i.id }} - User: {{ i.user.name }} - Status: {{ i.order_status }} - Total: {{i.totalAmount}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="form-input">
+                                <label>Subject</label>
+                                <input type="text" name="subject1" placeholder="Your Subject">
+                            </div>
+                            <div class="form-input">
+                                <label>Description</label>
+                                <textarea name="description1" cols="30" rows="5" placeholder="Your Address"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-secondary">Submit</button>
+                        </form>
+					</div>
+				</div>
+			</div>
+	</div>
+</section>
+<!-- //form -->
+{%endblock%}

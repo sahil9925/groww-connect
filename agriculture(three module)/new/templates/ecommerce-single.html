@@ -1,0 +1,108 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+<style>
+	.btn btn-danger {
+	margin: 10px;
+
+	}
+</style>
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+
+            <ul class="breadcrumbs-custom-path">
+                <h3>Ecommerce Single</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Ecommerce Single</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+
+ <!-- w3l-features-photo-7 -->
+ <section class="w3l-features-photo-7">
+	<div class="w3l-features-photo-7_sur">
+		<div class="wrapper">
+			<div class="w3l-features-photo-7_top">
+					<div class="w3l-features-photo-7_top-right">
+							<div class="galleryContainer">
+								<div class="gallery">
+									<img src="/media/{{product.image1}}" width="300px" class="gallery" id="i1" alt="" />
+								</div>
+<!--								<div class="thumbnails">-->
+<!--									<label class="thumbnailImage" for="c1"><img src=" {% static 'assets/images/e1.jpg' %} " class="img-responsive" alt=""></label>-->
+<!--									<label class="thumbnailImage" for="c2"><img src=" {% static 'assets/images/e2.jpg' %} " class="img-responsive" alt=""></label>-->
+<!--									<label class="thumbnailImage" for="c3"><img src=" {% static 'assets/images/e3.jpg' %} " class="img-responsive" alt=""></label>-->
+<!--									<label class="thumbnailImage" for="c4"><img src=" {% static 'assets/images/e4.jpg' %} " class="img-responsive" alt=""></label>-->
+<!--								</div>-->
+							</div>
+						</div>
+				<div class="w3l-features-photo-7_top-left">
+					<h3>{{ product.name }}</h3>
+					<h5>₹{{ product.price }}</h5>
+<!--					<label class="tp-1">₹25.00</label>-->
+					<form action="/add_to_cart" method="post" class="signin-form" enctype="multipart/form-data">
+						{% csrf_token %}
+						<div class="color-quality-right">
+							<h4>Qty : </h4>
+                        	<input type="number" id="quantity" class="input-text qty text" step="1" min="1" max="" name="quantity" value="1" title="Qty" size="4" inputmode="numeric">
+					 	</div>
+
+						<!-- Hidden input fields for price, quantity, and product id -->
+						<input type="hidden" name="price" value="{{ product.price }}" />
+						<input type="hidden" name="pid" value="{{product.id}}" />
+						<!-- Add other form inputs as needed -->
+						{%if profiledata.profile == None %}
+						<a href="/profile" class="btn btn-danger">Complete Profile</a>
+						{%else%}
+						<button type="submit" class="btn btn-primary">Add to Cart</button>
+						{%endif%}
+					</form>
+					<li><span>Special Price</span> Get extra 5% off (price inclusive of discount)</li>
+					<li><span>Bank Offer</span> 5% Unlimited Cashback on Flipkart Axis Bank Credit Card</li>
+					<li><span>Bank Offer</span>  5% Cashback* on HDFC Bank Debit Cards</li>
+					<li><span>Bank Offer</span> Extra 5% off* with Axis Bank Buzz Credit Card</li>
+					<h4>Product Details:-</h4>
+					{% if product.desc %}
+						<p>{{ product.desc }}</p>
+					{% else %}
+						<p>No description available</p>
+					{% endif %}
+
+				</div>
+
+			</div>
+<!--			<div class="feedback-form">-->
+<!--				<h4>Leave Feedback</h4>-->
+<!--				<form method="post" action="/productfeedback">-->
+<!--					{% csrf_token %}-->
+<!--					<input type="hidden" name="product_id" value="{{ product.id }}">-->
+<!--					<div class="form-group">-->
+<!--						<label for="ratings">Ratings:</label>-->
+<!--						<select class="form-control" id="ratings" name="ratings" required>-->
+<!--							<option value="1">1 star</option>-->
+<!--							<option value="2">2 stars</option>-->
+<!--							<option value="3">3 stars</option>-->
+<!--							<option value="4">4 stars</option>-->
+<!--							<option value="5">5 stars</option>-->
+<!--						</select>-->
+<!--					</div>-->
+<!--					<div class="form-group">-->
+<!--						<label for="feedback_message">Feedback Message:</label>-->
+<!--						<textarea class="form-control" id="feedback_message" name="feedback_message" rows="3" required></textarea>-->
+<!--					</div>-->
+<!--					<button type="submit" class="btn btn-secondary">Submit Feedback</button>-->
+<!--				</form>-->
+<!--			</div>-->
+
+		</div>
+	</div>
+</section>
+
+
+
+<!-- form -->
+{%endblock%}

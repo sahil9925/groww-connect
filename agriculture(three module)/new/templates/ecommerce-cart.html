@@ -1,0 +1,306 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+
+<!-- Add this in the head section of your HTML file -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<style>
+    .main {
+        padding: 50px 0px 250px 0px;
+    }
+
+    .place-order-btn {
+        margin-top: 20px;
+    }
+</style>
+<style>
+  #messageBox {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2 !important;
+    width: 60%;
+    max-width: 300px; /* Adjust the maximum width as needed */
+  }
+
+  @media only screen and (max-width: 600px) {
+    #messageBox {
+      width: 90%;
+    }
+  }
+
+  /* Basic styling for the message box */
+  .message-box {
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+  }
+
+  /* Styling for individual messages */
+  .alert {
+    margin-bottom: 10px;
+  }
+
+  /* Optional: Add specific styles based on message tags (success, error, etc.) */
+  .alert-success {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  .alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+
+  /* Hide message box after 5 seconds */
+  #alertMessage.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Optional: Adjust styles for responsiveness */
+  @media (max-width: 768px) {
+    #messageBox {
+      width: 90%;
+    }
+  }
+
+</style><div class="message-box" id="alertMessage" align="center">
+  {% if messages %}
+  <ul class="messages" id="messageBox">
+    {% for message in messages %}
+    <div class="container-fluid p-0" align="center">
+      <div class="alert {{ message.tags }} fade alert-dismissible show" role="alert">
+        {{ message }}
+      </div>
+    </div>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+
+<script>
+setTimeout(function() {
+    var alertMessage = document.getElementById('alertMessage');
+    if (alertMessage) {
+      alertMessage.style.display = 'none';
+    }
+  }, 5000);
+</script>
+
+<!-- inner banner -->
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="wrapper">
+            <ul class="breadcrumbs-custom-path">
+                <h3>Ecommerce Cart</h3>
+                <li><a href="/">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Ecommerce Cart</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- //covers -->
+<section class="w3l-ecom-cart">
+    <div class="covers-main">
+        <div class="wrapper">
+            <h1>Shopping Cart</h1>
+            <div class="shopping-cart">
+                <div class="column-labels">
+                    <label class="product-image">Items</label>
+                    <label class="product-details">Product</label>
+                    <label class="price1">Price</label>
+                    <label class="product-quantity">Quantity</label>
+                    <label class="price1">Total</label>
+                    <label class="product-removal">Remove</label>
+<!--                    <label class="product-line-price">Total</label>-->
+                </div>
+                {% for item in cartdetails %}
+                <div class="product">
+                    <div class="product-image">
+                        <a href=" {% static 'ecommerce-single.html' %} "><img src="media/{{item.product.image1}}" alt=""
+                                class="img-responsive"></a>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-title"><a href="/ecommerce-single">{{ item.product.name }}</a></div>
+                        <p class="product-description">{{ item.product.desc }}</p>
+                    </div>
+                    <div class="price1">₹{{ item.product.price }}</div>
+                    <div class="product-quantity">
+                         {{item.Quantity}}
+                    </div>
+                    <div class="price1">₹{{ item.total_price }}</div>
+                    <div>
+                        <a href="/removefromcart/{{item.id}}"  class="btn bg-danger text-white">Remove</a>
+                    </div>
+<!--                    <div class="product-line-price">25.98</div>-->
+                </div>
+                {%endfor%}
+                <div class="total-price">
+                    <h3>Total   :    ₹{{ total_price2 }}</h3>
+                </div>
+                    <a href="#" class="checkout" data-toggle="modal" data-target="#placeOrderModal">Checkout</a>
+
+<!--                    <a href="/" class="checkout">Checkout</a>-->
+                <!-- Add this in your HTML file, within the modal body or a dedicated payment section -->
+                <!-- Add this at the end of your HTML file, before the closing </body> tag -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add this modal at the end of your HTML template, after the main content -->
+<div class="modal fade" id="placeOrderModal" tabindex="-1" role="dialog" aria-labelledby="placeOrderModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="placeOrderModalLabel">Place Order</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Your order placement form goes here -->
+        <form method="post" action="/placeorder" id="placeOrderForm">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="paymentMethod">Select Payment Method:</label>
+            <select class="form-control" id="paymentMethod" name="payment_method" required>
+              <option value="online">Online</option>
+              <option value="offline" selected>Offline</option>
+              <!-- Add more options as needed -->
+            </select>
+          </div>
+          <div class="form-group" id="cardDetailsSection" style="display: none;">
+            <label for="cardNumber">Card Number:</label>
+            <input type="number" oninput="limitInputLength(this,16);" class="form-control" id="cardNumber" name="cardNumber">
+          </div>
+          <div class="form-group" id="cvvSection" style="display: none;">
+            <label for="cvv">CVV:</label>
+            <input type="password" class="form-control" oninput="limitInputLength(this,3)" id="cvv" name="cvv">
+          </div>
+          <div class="form-group" id="expiryDateSection" style="display: none;" >
+            <label for="expiryDate">Expiry Date:</label>
+            <input type="text" class="form-control" id="expiryDate" name="expiryDate" oninput="validateExpiryDate(this);">
+          </div>
+          <div class="form-group">
+            <label for="shippingAddress">Shipping Address:</label>
+            <textarea class="form-control" id="shippingAddress" name="address" rows="3" required></textarea>
+          </div>
+          <!-- Add other form fields as needed -->
+
+          <button type="submit" class="btn btn-primary">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Include jQuery library and Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        // Corrected the button selector
+        $('.place-order-btn').on('click', function () {
+            // Trigger the modal using Bootstrap's modal method
+            $('#placeOrderModal').modal('show');
+        });
+
+        // Update the form fields based on the selected payment method
+        $('#paymentMethod').on('change', function () {
+            var selectedPaymentMethod = $(this).val();
+
+            // Show/hide card details based on the selected payment method
+            if (selectedPaymentMethod === 'online') {
+                $('#cardDetailsSection').show();
+                $('#cvvSection').show();
+                $('#expiryDateSection').show();
+            } else {
+                $('#cardDetailsSection').hide();
+                $('#cvvSection').hide();
+                $('#expiryDateSection').hide();
+            }
+        });
+    });
+
+
+  function limitInputLength(inputElement, maxLength) {
+    var inputValue = inputElement.value.toString();
+    inputValue = inputValue.replace(/[^0-9]/g, '');
+    inputValue = inputValue.slice(0, maxLength);
+    inputElement.value = inputValue;
+  }
+
+  function validateExpiryDate(inputElement) {
+    var inputValue = inputElement.value;
+    var pattern = /^(0[1-9]|1[0-2])\/\d{2}$/;
+    if (!pattern.test(inputValue)) {
+      inputElement.setCustomValidity("Invalid expiry date format (MM/YY)");
+    } else {
+      inputElement.setCustomValidity("");
+    }
+  }
+</script>
+
+<!--<section class="p-5">-->
+<!--    <div class="container mt-5 main">-->
+<!--        <h2>Booking Details</h2>-->
+<!--        <table class="table table-bordered mt-3">-->
+<!--            <thead>-->
+<!--                <tr>-->
+<!--                    <th>User</th>-->
+<!--                    <th>Product</th>-->
+<!--                    <th>Price</th>-->
+<!--                    <th>Quantity</th>-->
+<!--                    <th>Added Time</th>-->
+<!--                </tr>-->
+<!--            </thead>-->
+
+<!--            <tbody>-->
+<!--                {% for product in cartdata %}-->
+<!--                    <tr>-->
+<!--                        <td>{{ product.user.name }}</td>-->
+<!--                        <td>{{ product.product.name }}</td>-->
+<!--                        <td>{{ product.Price }}</td>-->
+<!--                        <td>{{ product.Quantity }}</td>-->
+<!--                        <td>{{ product.timeStamp }}</td>-->
+<!--                    </tr>-->
+<!--                {% endfor %}-->
+<!--            </tbody>-->
+<!--        </table>-->
+<!--        <div class="d-flex justify-content-end">-->
+<!--        &lt;!&ndash; Corrected the "Place Order" link to use Bootstrap modal &ndash;&gt;-->
+<!--            {%if cartdata %}-->
+<!--            <a class="btn btn-primary place-order-btn btn-danger text-light">Place Order</a>-->
+<!--            {%else%}-->
+<!--            <a class="btn btn-primary place-order-btn btn-danger text-light disabled">Place Order</a>-->
+<!--            {%endif%}-->
+
+<!--        </div>-->
+<!--    </div>-->
+<!--    </div>-->
+<!--</section>-->
+
+<!-- Add this script in your HTML file, after including jQuery and Bootstrap -->
+
+
+
+    <!-- close script -->
+    <script>
+        var closebtns = document.getElementsByClassName("close");
+        var i;
+
+        for (i = 0; i < closebtns.length; i++) {
+            closebtns[i].addEventListener("click", function () {
+                this.parentElement.style.display = 'none';
+            });
+        }
+    </script>
+    <!-- //close script -->
+{%endblock%}

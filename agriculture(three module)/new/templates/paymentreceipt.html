@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block main %}
+{% load static %}
+<style>
+    /* Set margin and padding for the form section */
+.w3l-form1 {
+    margin-top: 50px; /* Adjust as needed */
+    margin-bottom: 50px; /* Adjust as needed */
+    padding: 20px; /* Adjust as needed */
+    text-align: center; /* Center the form content */
+}
+
+/* Set margin and padding for the form content */
+.form-content {
+    margin: 0px; /* Center the content */
+}
+
+/* Set margin and padding for the table */
+.table-responsive {
+    width: 1000px;
+    margin-left: -250px;
+    margin-top: 20px; /* Adjust as needed */
+    padding: 20px; /* Adjust as needed */
+    overflow-x: auto; /* Enable horizontal scrolling if needed */
+}
+
+/* Set margin and padding for table cells */
+.table th,
+.table td {
+    padding: 10px; /* Adjust as needed */
+}
+
+/* Optional: Add some spacing between table cells */
+.table th,
+.table td {
+    border-spacing: 20px; /* Adjust as needed */
+}
+
+</style>
+
+    <!-- inner banner -->
+    <section class="w3l-inner-banner-main">
+        <div class="about-inner">
+            <div class="wrapper">
+                <ul class="breadcrumbs-custom-path">
+                    <h3>Payment Details</h3>
+                    <li><a href="/">Home <span class="fa fa-angle-right"
+                            aria-hidden="true"></span></a></li>
+                    <li class="active">Order Details</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- //covers -->
+
+    <!-- user profile data -->
+    <section class="w3l-form1">
+        <div class="form">
+            <div class="wrapper">
+                <div class="form-content">
+                    <div class="form-left">
+                        <div class="middle">
+                            <h4>Payment Details</h4><br><br>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table  text-center" align="center">
+                                <thead align="left">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Order Id</th>
+                                        <th>Amount</th>
+                                        <th>Payment Method</th>
+                                        <th>Transaction Id</th>
+                                        <th>Payment Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody align="left">
+                                {% for order in payment_items %}
+                                    <tr align="left">
+                                        <td>{{order.user}}</td>
+                                        <td>{{order.id}}</td>
+                                        <td>{{order.amount}}</td>
+                                        <td>{{order.payment_method}}</td>
+                                        <td>{{order.transaction_id}}</td>
+                                        <td>{{order.payment_status}}</td>
+                                    </tr>
+                                {%endfor%}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- //user profile data -->
+{% endblock %}

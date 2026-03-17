@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block main %}
+{% load static %}
+<style>
+    h2 {
+    margin-top: 30px;
+    margin-left: -10px;
+    }
+    .table {
+    padding: 20px;
+    width: 1200px;
+
+    th {
+    padding: 0px;
+    font-size: 20px;
+    }
+
+    td {
+    font-size: 15px;
+    line-height: 55px;
+    }
+
+    h4 {
+    margin-top: 30px;
+    }
+
+    .main {
+    padding: 50px 0px 250px 0px;
+    }
+}
+</style>
+    <!-- inner banner -->
+    <section class="w3l-inner-banner-main">
+        <div class="about-inner">
+            <div class="wrapper">
+                <ul class="breadcrumbs-custom-path">
+                    <h3>Orders</h3>
+                    <li><a href="/">Home <span class="fa fa-angle-right"
+                            aria-hidden="true"></span></a></li>
+                    <li class="active">Orders</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- //covers -->
+
+    <!-- user profile data -->
+    <section class="p-5">
+        <div class="container mt-5 main">
+            <div class="wrapper">
+                <div class="form-content">
+                    <div class="form-left">
+                        <div class="middle">
+                            <h2 align="center">Orders</h2><br><br>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table  text-center" width="900" align="center">
+                                <thead align="left">
+                                    <tr>
+                                        <th>orderid</th>
+                                        <th>product name</th>
+                                        <th>Quantity</th>
+                                        <th>price</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+
+
+<!--                                        <th>Feedback</th>-->
+                                    </tr>
+                                </thead>
+                                <tbody align="left">
+                                {% for order in sellerorderdetails  %}
+                                    <tr align="left">
+                                        <td>{{order.id}}</td>
+                                        <td>{{order.product.name}}</td>
+                                        <td>{{order.Quantity}}</td>
+                                        <td>{{order.product.price}}</td>
+                                        <td>{{order.Price}}</td>
+                                        {% if order.status_product == 'Pending' %}
+                                        <td><a class="btn btn-success" href="/updateorder/{{order.id}}" role="button">Accept</a></td>
+                                        <td><a class="btn btn-danger" href="/rejectorder/{{order.id}}" role="button">Reject</a></td>
+                                        {% else %}
+                                            <td><div class="action">{{order.status_product}}</div></td>
+                                        {% endif %}
+                                    </tr>
+                                {%endfor%}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- //user profile data -->
+{% endblock %}
